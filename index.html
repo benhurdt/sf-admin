@@ -2,593 +2,1434 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>SF · Controle de Clientes</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0A0A0A">
+<title>SF · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 <style>
-:root{
-  --bg:#0f0f0f;--surface:#1a1a1a;--surface2:#242424;--surface3:#2e2e2e;
-  --border:#333;--border2:#444;
-  --text:#f0ede8;--text2:#9e9c96;--text3:#6b6a65;
-  --green:#22c55e;--green-bg:#052e16;--green-bd:#166534;
-  --blue:#3b82f6;--blue-bg:#0c1a3a;--blue-bd:#1d4ed8;
-  --amber:#f59e0b;--amber-bg:#2d1f00;--amber-bd:#92400e;
-  --red:#ef4444;--red-bg:#2d0707;--red-bd:#991b1b;
-  --purple:#a855f7;--purple-bg:#1a0a2e;--purple-bd:#7c3aed;
-  --wpp:#25D366;
-  --r:8px;--rlg:14px;
+:root {
+  --bg:       #0A0A0A;
+  --surface:  #111111;
+  --surface2: #181818;
+  --surface3: #1F1F1F;
+  --border:   #272727;
+  --border2:  #2E2E2E;
+  --text:     #F0EDE8;
+  --text2:    #8A8680;
+  --text3:    #4A4845;
+  --accent:   #E8D5A3;
+  --accent2:  #C4A96A;
+  --green:    #3DD68C;
+  --green-bg: #0D2318;
+  --green-bd: #1A4A30;
+  --amber:    #F59E0B;
+  --amber-bg: #1F1500;
+  --amber-bd: #4A3200;
+  --red:      #F87171;
+  --red-bg:   #1C0A0A;
+  --red-bd:   #4A1515;
+  --blue:     #60A5FA;
+  --blue-bg:  #0A1628;
+  --blue-bd:  #1A3A6A;
+  --wpp:      #25D366;
+  --wpp-dark: #128C7E;
+  --r:        6px;
+  --rlg:      10px;
 }
+
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow-x:hidden}
-body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px}
-input,select,textarea,button{font-family:'IBM Plex Sans',sans-serif;font-size:15px}
+html,body{height:100%;overscroll-behavior:none}
 
-/* LOGIN */
-#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg);padding:1rem}
-.login-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:2rem 1.5rem;width:100%;max-width:340px}
-.login-logo{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;text-align:center;margin-bottom:.3rem;color:var(--text)}
-.login-logo span{color:var(--green)}
-.login-sub{font-size:12px;color:var(--text3);text-align:center;margin-bottom:1.5rem;font-family:'IBM Plex Mono',monospace}
-.login-input{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface2);color:var(--text);outline:none;margin-bottom:12px;transition:border-color .15s}
-.login-input:focus{border-color:var(--green);background:var(--surface3)}
-.login-btn{width:100%;padding:13px;border-radius:var(--r);background:var(--green);color:#000;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'IBM Plex Sans',sans-serif}
-.login-erro{font-size:13px;color:var(--red);text-align:center;background:var(--red-bg);border:1px solid var(--red-bd);border-radius:var(--r);padding:10px;margin-bottom:12px;display:none}
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:14px;
+  line-height:1.5;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+}
 
-/* HEADER */
-.hdr{background:var(--surface);border-bottom:1px solid var(--border);height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 1rem;position:sticky;top:0;z-index:100}
-.hdr-logo{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:var(--text)}
-.hdr-logo span{color:var(--green)}
+/* ── LOGIN ── */
+.login-wrap {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:var(--bg);
+}
+.login-logo {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:32px;
+  color:var(--text);
+  letter-spacing:-.5px;
+  margin-bottom:4px;
+}
+.login-logo span{color:var(--accent)}
+.login-sub {
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  margin-bottom:40px;
+}
+.login-card {
+  width:100%;
+  max-width:320px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--rlg);
+  padding:24px;
+}
+.login-label {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--text3);
+  display:block;
+  margin-bottom:8px;
+}
+.login-input {
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--border2);
+  border-radius:var(--r);
+  padding:10px 13px;
+  color:var(--text);
+  font-family:'DM Mono',monospace;
+  font-size:14px;
+  letter-spacing:.08em;
+  outline:none;
+  transition:border-color .2s;
+  margin-bottom:16px;
+}
+.login-input:focus{border-color:var(--accent)}
+.login-btn {
+  width:100%;
+  background:var(--accent);
+  color:var(--bg);
+  border:none;
+  border-radius:var(--r);
+  padding:11px;
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  letter-spacing:.04em;
+  transition:opacity .15s;
+}
+.login-btn:hover{opacity:.88}
+.login-err {
+  font-size:12px;
+  color:var(--red);
+  text-align:center;
+  margin-top:10px;
+  font-family:'DM Mono',monospace;
+  display:none;
+}
+
+/* ── APP ── */
+.app{display:none}
+
+/* ── HEADER ── */
+.hdr {
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.hdr-logo {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:18px;
+  color:var(--text);
+  letter-spacing:-.3px;
+}
+.hdr-logo span{color:var(--accent)}
 .hdr-right{display:flex;align-items:center;gap:8px}
-.hdr-badge{font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--text3)}
+.hdr-badge {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.btn-icon {
+  width:34px;height:34px;
+  border-radius:var(--r);
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  font-size:16px;
+  transition:all .15s;
+}
+.btn-icon:hover{background:var(--surface3);color:var(--text)}
 
-/* MAIN */
-.main{max-width:680px;margin:0 auto;padding:1rem 1rem 6rem}
+/* ── DASHBOARD ── */
+.dash {
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+.dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.dash-card {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--rlg);
+  padding:12px 13px;
+}
+.dash-label {
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--text3);
+  margin-bottom:5px;
+}
+.dash-val {
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:22px;
+  color:var(--text);
+  line-height:1;
+  margin-bottom:3px;
+}
+.dash-sub{font-size:10px;color:var(--text3)}
+.dash-val.green{color:var(--green)}
+.dash-val.amber{color:var(--amber)}
+.dash-val.red{color:var(--red)}
 
-/* ALERTAS DO DIA */
-.alertas{margin-bottom:1rem}
-.alerta-card{border-radius:var(--rlg);padding:.85rem 1rem;margin-bottom:.5rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.alerta-card.vence-hoje{background:var(--red-bg);border:1px solid var(--red-bd)}
-.alerta-card.vence-amanha{background:var(--amber-bg);border:1px solid var(--amber-bd)}
-.alerta-card.fim-teste{background:var(--purple-bg);border:1px solid var(--purple-bd)}
-.alerta-texto{font-size:13px;line-height:1.5}
-.alerta-nome{font-weight:600;font-size:14px}
+/* ── ALERTAS ── */
+.alertas{padding:10px 16px;display:flex;flex-direction:column;gap:6px}
+.alerta-item {
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:9px 12px;
+  cursor:pointer;
+  transition:border-color .15s;
+}
+.alerta-item:hover{border-color:var(--border2)}
+.alerta-item.amber{border-color:var(--amber-bd);background:var(--amber-bg)}
+.alerta-item.red{border-color:var(--red-bd);background:var(--red-bg)}
+.alerta-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.alerta-dot.amber{background:var(--amber)}
+.alerta-dot.red{background:var(--red)}
+.alerta-txt{flex:1;font-size:12px;color:var(--text2)}
+.alerta-txt strong{color:var(--text);display:block;font-size:13px}
+.alerta-wpp {
+  background:var(--wpp);
+  border:none;
+  border-radius:4px;
+  color:#fff;
+  font-size:11px;
+  font-weight:600;
+  padding:5px 9px;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  white-space:nowrap;
+  display:flex;align-items:center;gap:4px;
+  transition:opacity .15s;
+  flex-shrink:0;
+}
+.alerta-wpp:hover{opacity:.88}
 
-/* MÉTRICAS */
-.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:1rem}
-.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:.85rem 1rem}
-.metric-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;font-family:'IBM Plex Mono',monospace}
-.metric-val{font-size:22px;font-weight:600;font-family:'IBM Plex Mono',monospace}
+/* ── TOOLBAR ── */
+.toolbar {
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:53px;
+  background:var(--bg);
+  z-index:40;
+}
+.search-wrap{flex:1;position:relative}
+.search-wrap i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px}
+.search-input {
+  width:100%;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:8px 10px 8px 32px;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  outline:none;
+  transition:border-color .2s;
+}
+.search-input:focus{border-color:var(--accent2)}
+.filter-btn {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:8px 11px;
+  color:var(--text2);
+  font-size:11px;
+  font-family:'DM Mono',monospace;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .15s;
+}
+.filter-btn.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.btn-add {
+  background:var(--accent);
+  color:var(--bg);
+  border:none;
+  border-radius:var(--r);
+  padding:8px 13px;
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:5px;
+  white-space:nowrap;
+  transition:opacity .15s;
+  flex-shrink:0;
+}
+.btn-add:hover{opacity:.88}
 
-/* TOOLBAR */
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;gap:8px}
-.filters{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:1}
-.filters::-webkit-scrollbar{display:none}
-.filter-btn{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s}
-.filter-btn.active{background:var(--text);color:#000;border-color:var(--text)}
-.btn{font-size:14px;font-weight:500;padding:10px 18px;border-radius:var(--r);border:1px solid var(--border);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Sans',sans-serif}
-.btn-green{background:var(--green);color:#000;border-color:var(--green)}
-.btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
-.btn-ghost:hover{background:var(--surface2)}
-.btn-red{background:var(--red-bg);color:var(--red);border-color:var(--red-bd)}
-.btn-sm{font-size:13px;padding:7px 14px}
+/* ── LISTA ── */
+.lista{padding:10px 16px 80px}
+.lista-vazia{
+  text-align:center;padding:40px 20px;
+  color:var(--text3);
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+/* ── CARD CLIENTE ── */
+.card-cli {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--rlg);
+  margin-bottom:8px;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.card-cli:hover{border-color:var(--border2)}
+.card-cli.trial{border-left:3px solid var(--amber)}
+.card-cli.ativo{border-left:3px solid var(--green)}
+.card-cli.vencido{border-left:3px solid var(--red)}
+.card-cli.cancelado{border-left:3px solid var(--text3);opacity:.55}
+
+.card-top {
+  padding:12px 13px 10px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.card-info{flex:1;min-width:0}
+.card-empresa {
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:15px;
+  color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-bottom:2px;
+}
+.card-resp{font-size:12px;color:var(--text2);margin-bottom:4px}
+.card-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.badge {
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  border-radius:3px;
+  padding:3px 7px;
+}
+.badge-trial{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bd)}
+.badge-ativo{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
+.badge-vencido{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.badge-cancelado{background:var(--surface2);color:var(--text3);border:1px solid var(--border)}
+.badge-plano{background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+.badge-setor{background:var(--surface2);color:var(--text3);border:1px solid var(--border)}
+
+.card-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.card-valor {
+  font-family:'DM Mono',monospace;
+  font-weight:500;
+  font-size:14px;
+  color:var(--accent);
+}
+.card-dias{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);text-align:right}
+.card-dias.urgente{color:var(--amber)}
+.card-dias.vencido{color:var(--red)}
+
+.card-actions {
+  border-top:1px solid var(--border);
+  padding:8px 13px;
+  display:flex;
+  gap:6px;
+}
+.btn-action {
+  flex:1;
+  padding:7px 6px;
+  border-radius:var(--r);
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text2);
+  font-size:11px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:500;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  transition:all .15s;
+}
+.btn-action:hover{background:var(--surface2);color:var(--text)}
+.btn-action.wpp{border-color:var(--wpp-dark);color:var(--wpp)}
+.btn-action.wpp:hover{background:rgba(37,211,102,.1)}
+.btn-action.pagar{border-color:var(--green-bd);color:var(--green)}
+.btn-action.pagar:hover{background:var(--green-bg)}
+.btn-action.danger{border-color:var(--red-bd);color:var(--red)}
+.btn-action.danger:hover{background:var(--red-bg)}
+
+/* ── MODAL ── */
+.overlay {
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.85);
+  z-index:100;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+}
+.overlay.show{display:flex}
+.modal {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--rlg) var(--rlg) 0 0;
+  width:100%;
+  max-width:480px;
+  max-height:92vh;
+  overflow-y:auto;
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+
+.modal-hdr {
+  padding:16px 18px 12px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--surface);z-index:2;
+}
+.modal-titulo {
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:16px;
+}
+.modal-close {
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r);width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;color:var(--text2);
+}
+.modal-close:hover{color:var(--text)}
+.modal-body{padding:16px 18px 24px}
 
 /* FORM */
-.form-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:1.1rem;margin-bottom:1rem;display:none}
-.form-panel.open{display:block}
-.form-panel h3{font-size:14px;font-weight:600;margin-bottom:1rem;font-family:'IBM Plex Mono',monospace;color:var(--text2);text-transform:uppercase;letter-spacing:.07em}
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-.field label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;font-family:'IBM Plex Mono',monospace}
-.field input,.field select,.field textarea{font-size:15px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface2);color:var(--text);outline:none;transition:border-color .15s;width:100%;min-height:44px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);background:var(--surface3)}
-.field select option{background:var(--surface2)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.form-divider{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin:14px 0 10px;padding-top:14px;border-top:1px solid var(--border);font-family:'IBM Plex Mono',monospace}
-.form-actions{display:flex;gap:8px;margin-top:14px}
-.toggle-row{display:flex;align-items:center;gap:12px;padding:10px 0}
-.toggle-label{font-size:14px;color:var(--text);flex:1}
-.toggle{width:44px;height:24px;background:var(--surface3);border-radius:12px;cursor:pointer;position:relative;transition:background .2s;border:1px solid var(--border);flex-shrink:0}
-.toggle.on{background:var(--green);border-color:var(--green)}
-.toggle::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:2px;left:2px;transition:left .2s}
-.toggle.on::after{left:22px}
-.teste-fields{display:none;margin-top:8px}
-.teste-fields.show{display:block}
-.plano-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
-.plano-btn{padding:10px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface2);color:var(--text2);cursor:pointer;text-align:center;transition:all .15s;font-size:13px;font-family:'IBM Plex Sans',sans-serif}
-.plano-btn.selected{border-color:var(--green);background:var(--green-bg);color:var(--green)}
-.plano-btn .plano-nome{font-weight:600;display:block;margin-bottom:2px}
-.plano-btn .plano-val{font-size:11px;opacity:.7;font-family:'IBM Plex Mono',monospace}
+.field{margin-bottom:14px}
+.field-label {
+  font-family:'DM Mono',monospace;
+  font-size:9px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--text3);display:block;margin-bottom:6px;
+}
+.field-input,.field-select,.field-textarea {
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--border2);
+  border-radius:var(--r);
+  padding:9px 12px;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  outline:none;
+  transition:border-color .2s;
+}
+.field-input:focus,.field-select:focus,.field-textarea:focus{border-color:var(--accent2)}
+.field-select option{background:var(--surface)}
+.field-textarea{resize:vertical;min-height:72px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-/* LISTA CLIENTES */
-.cliente-list{display:flex;flex-direction:column;gap:8px}
-.cliente-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:.9rem 1rem;cursor:pointer;transition:border-color .15s}
-.cliente-card:hover{border-color:var(--border2)}
-.cliente-card.vence-hoje{border-left:3px solid var(--red)}
-.cliente-card.vence-amanha{border-left:3px solid var(--amber)}
-.cliente-card.em-teste{border-left:3px solid var(--purple)}
-.cliente-card.inativo{opacity:.5}
-.cc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
-.cc-empresa{font-size:15px;font-weight:600}
-.cc-responsavel{font-size:12px;color:var(--text3);margin-bottom:2px}
-.cc-meta{font-size:12px;color:var(--text2);margin-top:3px}
-.cc-right{text-align:right;flex-shrink:0}
-.cc-valor{font-size:14px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:var(--green)}
-.badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;font-family:'IBM Plex Mono',monospace;white-space:nowrap;margin-top:4px}
-.badge-ativo{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
-.badge-teste{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-bd)}
-.badge-vence{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bd)}
-.badge-vence-hoje{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
-.badge-inativo{background:var(--surface2);color:var(--text3);border:1px solid var(--border)}
+/* PLANOS */
+.planos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:4px}
+.plano-opt {
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  padding:10px 12px;
+  cursor:pointer;
+  transition:all .15s;
+  position:relative;
+}
+.plano-opt.selected{border-color:var(--accent);background:rgba(232,213,163,.05)}
+.plano-opt input{position:absolute;opacity:0;pointer-events:none}
+.plano-nome {
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:13px;
+  color:var(--text);
+  margin-bottom:2px;
+}
+.plano-preco{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent)}
 
-/* MODAL */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;align-items:flex-end;justify-content:center}
-.modal-overlay.open{display:flex}
-@media(min-width:600px){.modal-overlay{align-items:center}}
-.modal{background:var(--surface);border-radius:var(--rlg) var(--rlg) 0 0;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;padding:1.25rem 1.1rem 2rem}
-@media(min-width:600px){.modal{border-radius:var(--rlg);max-height:88vh}}
-.modal-handle{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 1rem;display:block}
-@media(min-width:600px){.modal-handle{display:none}}
-.modal-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
-.modal-empresa{font-size:18px;font-weight:600}
-.modal-resp{font-size:13px;color:var(--text3);margin-top:2px}
-.close-btn{background:none;border:none;font-size:24px;color:var(--text3);cursor:pointer;min-width:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
-.detail-row{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--surface2);font-size:14px;gap:12px}
-.detail-row:last-of-type{border-bottom:none}
-.detail-key{color:var(--text2);flex-shrink:0;font-size:13px}
-.detail-val{font-weight:500;text-align:right}
+/* TOGGLE */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.toggle-label{font-size:13px;color:var(--text2)}
+.toggle {
+  width:40px;height:22px;
+  background:var(--border2);
+  border-radius:11px;
+  position:relative;
+  cursor:pointer;
+  transition:background .2s;
+}
+.toggle.on{background:var(--green)}
+.toggle::after {
+  content:'';
+  position:absolute;
+  top:3px;left:3px;
+  width:16px;height:16px;
+  background:#fff;
+  border-radius:50%;
+  transition:transform .2s;
+}
+.toggle.on::after{transform:translateX(18px)}
 
-/* BARRA WPP */
-.wpp-section{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:var(--rlg);padding:1rem;margin-top:1rem}
-.wpp-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:.75rem;font-family:'IBM Plex Mono',monospace}
-.btn-wpp{font-size:14px;font-weight:600;padding:12px 18px;border-radius:var(--r);border:none;background:var(--wpp);color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-bottom:8px;transition:opacity .15s;min-height:48px}
-.btn-wpp:hover{opacity:.85}
-.btn-wpp.cobranca{background:var(--amber);color:#000}
-.btn-wpp.encerramento{background:var(--surface3);color:var(--text);border:1px solid var(--border)}
+/* BTN */
+.btn-primary {
+  width:100%;
+  background:var(--accent);
+  color:var(--bg);
+  border:none;
+  border-radius:var(--r);
+  padding:12px;
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  letter-spacing:.03em;
+  transition:opacity .15s;
+  margin-top:8px;
+}
+.btn-primary:hover{opacity:.88}
+.btn-secondary {
+  width:100%;
+  background:transparent;
+  color:var(--text2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:11px;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  cursor:pointer;
+  transition:all .15s;
+  margin-top:6px;
+}
+.btn-secondary:hover{background:var(--surface2);color:var(--text)}
 
-/* CONFIRM */
-.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:400;align-items:center;justify-content:center;padding:1rem}
-.confirm-overlay.open{display:flex}
-.confirm-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:1.5rem;max-width:360px;width:100%}
-.confirm-box h3{font-size:16px;font-weight:600;margin-bottom:.6rem}
-.confirm-box p{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:1.25rem}
-.confirm-actions{display:flex;gap:8px}
+/* HISTÓRICO */
+.hist-item {
+  display:flex;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--border);font-size:12px;
+}
+.hist-item:last-child{border-bottom:none}
+.hist-dot{width:6px;height:6px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.hist-dot.green{background:var(--green)}
+.hist-dot.amber{background:var(--amber)}
+.hist-dot.red{background:var(--red)}
+.hist-dot.blue{background:var(--blue)}
+.hist-txt{flex:1}
+.hist-data{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3)}
+
+/* WPP PREVIEW */
+.wpp-preview {
+  background:#1A2530;
+  border-radius:var(--r);
+  padding:12px 14px;
+  font-size:12px;
+  color:#E0E0E0;
+  line-height:1.6;
+  white-space:pre-wrap;
+  font-family:'DM Sans',sans-serif;
+  margin-bottom:12px;
+  border:1px solid #2A3540;
+}
+
+/* CONFIRM MODAL */
+.confirm-modal{max-height:50vh}
+.confirm-body{padding:20px 18px 24px;text-align:center}
+.confirm-icon{font-size:32px;margin-bottom:12px}
+.confirm-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:8px}
+.confirm-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
+.confirm-btns{display:flex;flex-direction:column;gap:8px}
 
 /* TOAST */
-.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green);color:#000;font-size:13px;font-weight:600;padding:.7rem 1.25rem;border-radius:20px;z-index:500;transition:transform .25s;pointer-events:none;white-space:nowrap}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast {
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--text);color:var(--bg);
+  font-family:'DM Mono',monospace;font-size:12px;
+  padding:9px 18px;border-radius:20px;
+  z-index:999;opacity:0;transition:opacity .3s;
+  white-space:nowrap;pointer-events:none;
+}
+.toast.show{opacity:1}
 
-.empty{padding:2rem 1rem;text-align:center;font-size:14px;color:var(--text3)}
-.section-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);font-family:'IBM Plex Mono',monospace;margin-bottom:.5rem;margin-top:1rem}
+/* SEÇÃO LABEL */
+.sec-label {
+  font-family:'DM Mono',monospace;
+  font-size:9px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--text3);padding:10px 16px 4px;
+}
+
+/* SEPARADOR */
+.sep{height:1px;background:var(--border);margin:10px 0}
+
+/* SCROLL */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
-<div id="login-screen">
-  <div class="login-box">
-    <div class="login-logo">SF<span>·</span>Clientes</div>
-    <div class="login-sub">Controle de assinaturas</div>
-    <input type="password" class="login-input" id="login-input" placeholder="Senha de acesso"
-      onkeydown="if(event.key==='Enter')verificarSenha()">
-    <div class="login-erro" id="login-erro">Senha incorreta.</div>
-    <button class="login-btn" onclick="verificarSenha()">Entrar</button>
+<div class="login-wrap" id="login-wrap">
+  <div class="login-logo">SF<span>·</span>Admin</div>
+  <div class="login-sub">Controle de assinaturas</div>
+  <div class="login-card">
+    <label class="login-label">Senha de acesso</label>
+    <input class="login-input" type="password" id="login-senha" placeholder="••••••••••" autocomplete="current-password">
+    <button class="login-btn" onclick="fazerLogin()">Entrar</button>
+    <div class="login-err" id="login-err">Senha incorreta</div>
   </div>
 </div>
 
-<div class="hdr">
-  <div class="hdr-logo">SF<span>·</span>Clientes</div>
-  <div class="hdr-right">
-    <span class="hdr-badge" id="hdr-mrr"></span>
-    <button class="btn btn-ghost btn-sm" onclick="toggleForm()">+ Cliente</button>
-  </div>
-</div>
+<!-- APP -->
+<div class="app" id="app">
 
-<div class="main">
-
-  <!-- ALERTAS DO DIA -->
-  <div class="alertas" id="alertas"></div>
-
-  <!-- MÉTRICAS -->
-  <div class="metrics" id="metrics"></div>
-
-  <!-- FORM NOVO CLIENTE -->
-  <div class="form-panel" id="form-panel">
-    <h3>Novo cliente</h3>
-
-    <div class="form-grid">
-      <div class="field"><label>Nome do responsável *</label><input type="text" id="f-nome" placeholder="Ex: João Silva" autocomplete="name"></div>
-      <div class="field"><label>Nome da empresa *</label><input type="text" id="f-empresa" placeholder="Ex: Marcenaria Silva"></div>
-    </div>
-    <div class="form-grid">
-      <div class="field">
-        <label>Setor de atividade</label>
-        <select id="f-setor">
-          <option value="">Selecione...</option>
-          <option>Marcenaria</option>
-          <option>Elétrica</option>
-          <option>Engenharia</option>
-          <option>Hidráulica</option>
-          <option>Pintura</option>
-          <option>Construção civil</option>
-          <option>Refrigeração</option>
-          <option>TI / Tecnologia</option>
-          <option>Advocacia</option>
-          <option>Contabilidade</option>
-          <option>Saúde</option>
-          <option>Outro</option>
-        </select>
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-logo">SF<span>·</span>Admin</div>
+    <div class="hdr-right">
+      <span class="hdr-badge" id="hdr-mrr">MRR R$ 0</span>
+      <div class="btn-icon" onclick="abrirModalCliente()" title="Novo cliente">
+        <i class="ti ti-plus"></i>
       </div>
-      <div class="field"><label>Cidade</label><input type="text" id="f-cidade" placeholder="Ex: Osório - RS"></div>
-    </div>
-    <div class="field"><label>WhatsApp *</label><input type="tel" id="f-wpp" placeholder="51999999999"></div>
-
-    <div class="form-divider">Plano</div>
-    <div class="plano-grid" id="plano-grid">
-      <button class="plano-btn" onclick="selecionarPlano('Básico',79,this)"><span class="plano-nome">Básico</span><span class="plano-val">R$ 79/mês</span></button>
-      <button class="plano-btn" onclick="selecionarPlano('Profissional',129,this)"><span class="plano-nome">Profissional</span><span class="plano-val">R$ 129/mês</span></button>
-      <button class="plano-btn" onclick="selecionarPlano('Premium',199,this)"><span class="plano-nome">Premium</span><span class="plano-val">R$ 199/mês</span></button>
-      <button class="plano-btn" onclick="selecionarPlano('Personalizado',0,this)"><span class="plano-nome">Personalizado</span><span class="plano-val">valor livre</span></button>
-    </div>
-    <div class="field"><label>Valor da mensalidade (R$)</label><input type="number" id="f-valor" placeholder="0,00" min="0" step="0.01"></div>
-
-    <div class="form-divider">Período de teste</div>
-    <div class="toggle-row">
-      <span class="toggle-label">Incluir período de teste gratuito?</span>
-      <div class="toggle" id="toggle-teste" onclick="toggleTeste()"></div>
-    </div>
-    <div class="teste-fields" id="teste-fields">
-      <div class="field"><label>Duração do teste (dias)</label>
-        <input type="number" id="f-teste-dias" placeholder="Ex: 15" min="1" step="1" value="15">
+      <div class="btn-icon" onclick="sair()" title="Sair">
+        <i class="ti ti-logout"></i>
       </div>
-    </div>
-
-    <div class="form-divider">Datas</div>
-    <div class="form-grid">
-      <div class="field"><label>Data de início *</label><input type="date" id="f-inicio"></div>
-      <div class="field"><label>Observações</label><input type="text" id="f-obs" placeholder="Opcional"></div>
-    </div>
-
-    <div class="form-actions">
-      <button class="btn btn-green" onclick="salvarCliente()">💾 Salvar cliente</button>
-      <button class="btn btn-ghost" onclick="toggleForm()">Cancelar</button>
     </div>
   </div>
 
-  <!-- FILTROS E LISTA -->
+  <!-- DASHBOARD -->
+  <div class="dash">
+    <div class="dash-grid">
+      <div class="dash-card">
+        <div class="dash-label">MRR</div>
+        <div class="dash-val green" id="d-mrr">R$ 0</div>
+        <div class="dash-sub">receita mensal</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-label">Clientes ativos</div>
+        <div class="dash-val" id="d-ativos">0</div>
+        <div class="dash-sub">assinaturas pagas</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-label">Em trial</div>
+        <div class="dash-val amber" id="d-trial">0</div>
+        <div class="dash-sub">testando agora</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-label">Atenção</div>
+        <div class="dash-val red" id="d-atencao">0</div>
+        <div class="dash-sub">vencidos ou urgentes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTAS -->
+  <div id="alertas-area"></div>
+
+  <!-- TOOLBAR -->
   <div class="toolbar">
-    <div class="filters" id="filters"></div>
+    <div class="search-wrap">
+      <i class="ti ti-search"></i>
+      <input class="search-input" id="busca" placeholder="Buscar cliente..." oninput="renderLista()">
+    </div>
+    <select class="filter-btn" id="filtro-status" onchange="renderLista()" style="font-size:11px">
+      <option value="">Todos</option>
+      <option value="trial">Trial</option>
+      <option value="ativo">Ativos</option>
+      <option value="vencido">Vencidos</option>
+      <option value="cancelado">Cancelados</option>
+    </select>
   </div>
-  <div class="cliente-list" id="cliente-list"></div>
+
+  <!-- LISTA -->
+  <div class="lista" id="lista"></div>
 
 </div>
 
-<!-- MODAL DETALHES -->
-<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)fecharModal()">
-  <div class="modal" id="modal-content"><span class="modal-handle"></span></div>
-</div>
+<!-- MODAL CLIENTE (novo/editar) -->
+<div class="overlay" id="ov-cliente">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-titulo" id="modal-cli-titulo">Novo cliente</div>
+      <div class="modal-close" onclick="fecharModal('ov-cliente')"><i class="ti ti-x"></i></div>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cli-id">
 
-<!-- CONFIRM -->
-<div class="confirm-overlay" id="confirm-overlay">
-  <div class="confirm-box">
-    <h3 id="confirm-title">Confirmar</h3>
-    <p id="confirm-msg"></p>
-    <div class="confirm-actions">
-      <button class="btn btn-red" id="confirm-ok">Confirmar</button>
-      <button class="btn btn-ghost" onclick="fecharConfirm()">Cancelar</button>
+      <div class="field">
+        <label class="field-label">Nome do responsável *</label>
+        <input class="field-input" id="cli-resp" placeholder="Ex: João Silva">
+      </div>
+      <div class="field">
+        <label class="field-label">Nome da empresa *</label>
+        <input class="field-input" id="cli-empresa" placeholder="Ex: Pretto Móveis">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label">Setor</label>
+          <select class="field-select" id="cli-setor">
+            <option value="">Selecione...</option>
+            <option>Marcenaria</option>
+            <option>Elétrica</option>
+            <option>Engenharia</option>
+            <option>Hidráulica</option>
+            <option>Pintura</option>
+            <option>Construção civil</option>
+            <option>Refrigeração</option>
+            <option>Informática</option>
+            <option>Mecânica</option>
+            <option>Advocacia</option>
+            <option>Contabilidade</option>
+            <option>Saúde</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">Cidade</label>
+          <input class="field-input" id="cli-cidade" placeholder="Ex: Osório RS">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">WhatsApp *</label>
+        <input class="field-input" id="cli-wpp" placeholder="(51) 99999-9999" type="tel">
+      </div>
+
+      <div class="field">
+        <label class="field-label">Plano</label>
+        <div class="planos-grid">
+          <div class="plano-opt selected" id="p-basico" onclick="selecionarPlano('basico',79)">
+            <input type="radio" name="plano" value="basico" checked>
+            <div class="plano-nome">Básico</div>
+            <div class="plano-preco">R$ 79/mês</div>
+          </div>
+          <div class="plano-opt" id="p-profissional" onclick="selecionarPlano('profissional',129)">
+            <input type="radio" name="plano" value="profissional">
+            <div class="plano-nome">Profissional</div>
+            <div class="plano-preco">R$ 129/mês</div>
+          </div>
+          <div class="plano-opt" id="p-premium" onclick="selecionarPlano('premium',199)">
+            <input type="radio" name="plano" value="premium">
+            <div class="plano-nome">Premium</div>
+            <div class="plano-preco">R$ 199/mês</div>
+          </div>
+          <div class="plano-opt" id="p-personalizado" onclick="selecionarPlano('personalizado',0)">
+            <input type="radio" name="plano" value="personalizado">
+            <div class="plano-nome">Personalizado</div>
+            <div class="plano-preco">Valor livre</div>
+          </div>
+        </div>
+        <div id="campo-valor-custom" style="display:none;margin-top:8px">
+          <label class="field-label">Valor mensal (R$)</label>
+          <input class="field-input" id="cli-valor-custom" type="number" min="0" placeholder="0,00">
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="toggle-row">
+          <span class="toggle-label">Período de teste gratuito</span>
+          <div class="toggle" id="toggle-trial" onclick="toggleTrial()"></div>
+        </div>
+        <div id="trial-config" style="display:none">
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label">Duração (dias)</label>
+              <input class="field-input" id="cli-trial-dias" type="number" value="15" min="1" max="90">
+            </div>
+            <div class="field">
+              <label class="field-label">Início</label>
+              <input class="field-input" id="cli-inicio" type="date">
+            </div>
+          </div>
+        </div>
+        <div id="assinatura-config">
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label">Data de início *</label>
+              <input class="field-input" id="cli-inicio2" type="date">
+            </div>
+            <div class="field">
+              <label class="field-label">Vencimento</label>
+              <input class="field-input" id="cli-venc" type="date">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Repositório GitHub</label>
+        <input class="field-input" id="cli-repo" placeholder="benhurdt.github.io/nome-cliente">
+      </div>
+      <div class="field">
+        <label class="field-label">Observações</label>
+        <textarea class="field-textarea" id="cli-obs" placeholder="Notas internas..."></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="salvarCliente()">
+        <i class="ti ti-device-floppy"></i> Salvar cliente
+      </button>
+      <button class="btn-secondary" onclick="fecharModal('ov-cliente')">Cancelar</button>
     </div>
   </div>
 </div>
 
+<!-- MODAL DETALHE CLIENTE -->
+<div class="overlay" id="ov-detalhe">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-titulo" id="det-titulo">Cliente</div>
+      <div class="modal-close" onclick="fecharModal('ov-detalhe')"><i class="ti ti-x"></i></div>
+    </div>
+    <div class="modal-body" id="det-body"></div>
+  </div>
+</div>
+
+<!-- MODAL WPP -->
+<div class="overlay" id="ov-wpp">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-titulo" id="wpp-modal-titulo">Enviar mensagem</div>
+      <div class="modal-close" onclick="fecharModal('ov-wpp')"><i class="ti ti-x"></i></div>
+    </div>
+    <div class="modal-body">
+      <div class="field-label" style="margin-bottom:8px">Pré-visualização</div>
+      <div class="wpp-preview" id="wpp-preview-txt"></div>
+      <button class="btn-primary" id="wpp-confirmar-btn" onclick="confirmarWpp()">
+        <i class="ti ti-brand-whatsapp"></i> Abrir WhatsApp
+      </button>
+      <button class="btn-secondary" onclick="fecharModal('ov-wpp')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMAR AÇÃO -->
+<div class="overlay" id="ov-confirm">
+  <div class="modal confirm-modal">
+    <div class="confirm-body">
+      <div class="confirm-icon" id="confirm-icon">⚠️</div>
+      <div class="confirm-title" id="confirm-title">Confirmar</div>
+      <div class="confirm-sub" id="confirm-sub"></div>
+      <div class="confirm-btns">
+        <button class="btn-primary" id="confirm-ok" onclick="executarConfirm()">Confirmar</button>
+        <button class="btn-secondary" onclick="fecharModal('ov-confirm')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
-// ── AUTH ────────────────────────────────────────────────
-const SENHA = 'BDT@admin2026';
-const AUTH_KEY = 'sfc_auth';
+// ── DADOS ──────────────────────────────────────────────────────
+const SENHA    = 'BDT@admin2026';
+const KEY      = 'sfadmin_clientes_v2';
+const BENHUR   = '5551982280117';
+let clientes   = [];
+let wppPendente = null;
+let confirmPendente = null;
+let planoSelecionado = {id:'basico', valor:79};
+let trialAtivo = false;
+let editandoId = null;
 
-function verificarSenha(){
-  const s=document.getElementById('login-input').value.trim();
-  const e=document.getElementById('login-erro');
-  if(s===SENHA){sessionStorage.setItem(AUTH_KEY,'ok');document.getElementById('login-screen').style.display='none';init();}
-  else{e.style.display='block';document.getElementById('login-input').value='';}
-}
-if(sessionStorage.getItem(AUTH_KEY)==='ok')document.getElementById('login-screen').style.display='none';
+// ── PERSISTÊNCIA ───────────────────────────────────────────────
+function salvar(){ try{ localStorage.setItem(KEY, JSON.stringify(clientes)); }catch(e){} }
+function carregar(){ try{ const d=localStorage.getItem(KEY); if(d) clientes=JSON.parse(d); }catch(e){} }
 
-// ── DADOS ────────────────────────────────────────────────
-const DB_KEY='sfc_clientes';
-let clientes=JSON.parse(localStorage.getItem(DB_KEY)||'[]');
-let filtroAtivo='todos';
-let planoSelecionado='';
-
-function salvarDB(){localStorage.setItem(DB_KEY,JSON.stringify(clientes));}
-
-// ── UTILS ────────────────────────────────────────────────
-function dataHoje(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function fmt(d){if(!d)return'—';const[y,m,dd]=d.split('-');return`${dd}/${m}/${y}`;}
-function fmtM(v){return'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function addDias(data,dias){const d=new Date(data+'T00:00:00');d.setDate(d.getDate()+parseInt(dias));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function diffDias(data){if(!data)return null;const hoje=new Date();hoje.setHours(0,0,0,0);return Math.floor((new Date(data+'T00:00:00')-hoje)/86400000);}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
-function fecharModal(){document.getElementById('modal-overlay').classList.remove('open');}
-function fecharConfirm(){document.getElementById('confirm-overlay').classList.remove('open');}
-function proximoId(){if(!clientes.length)return'CLI-001';const nums=clientes.map(c=>{const m=c.id.match(/(\d+)$/);return m?parseInt(m[1]):0;});return'CLI-'+String(Math.max(...nums)+1).padStart(3,'0');}
-
-// ── STATUS DO CLIENTE ─────────────────────────────────────
-function getStatus(c){
-  const hoje=dataHoje();
-  if(!c.ativo)return'inativo';
-  if(c.temTeste&&c.fimTeste){
-    const d=diffDias(c.fimTeste);
-    if(d>=0)return'teste';
-    // Após fim do teste — ativo normal
-  }
-  const d=diffDias(c.proximoVenc);
-  if(d===0)return'vence-hoje';
-  if(d===1)return'vence-amanha';
-  return'ativo';
-}
-
-function labelStatus(s){
-  return{ativo:'Ativo',teste:'Em teste',inativo:'Inativo','vence-hoje':'Vence HOJE','vence-amanha':'Vence amanhã'}[s]||s;
-}
-function badgeStatus(s){
-  const map={ativo:'badge-ativo',teste:'badge-teste','vence-hoje':'badge-vence-hoje','vence-amanha':'badge-vence',inativo:'badge-inativo'};
-  return`<span class="badge ${map[s]||'badge-ativo'}">${labelStatus(s)}</span>`;
-}
-
-// ── CÁLCULO DE PRÓXIMO VENCIMENTO ──────────────────────
-function calcProximoVenc(c){
-  // Se em teste, próximo vencimento é fim do teste
-  if(c.temTeste&&c.fimTeste&&diffDias(c.fimTeste)>=0)return c.fimTeste;
-  // Senão calcula pelo ciclo mensal
-  if(!c.inicio)return'';
-  const ini=new Date(c.inicio+'T00:00:00');
-  const hoje=new Date();hoje.setHours(0,0,0,0);
-  let venc=new Date(ini);
-  while(venc<=hoje)venc.setMonth(venc.getMonth()+1);
-  return venc.getFullYear()+'-'+String(venc.getMonth()+1).padStart(2,'0')+'-'+String(venc.getDate()).padStart(2,'0');
-}
-
-// ── FORM ────────────────────────────────────────────────
-let testeAtivo=false;
-
-function toggleForm(){
-  const p=document.getElementById('form-panel');p.classList.toggle('open');
-  if(p.classList.contains('open')){
-    ['f-nome','f-empresa','f-wpp','f-cidade','f-obs'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('f-setor').value='';
-    document.getElementById('f-valor').value='';
-    document.getElementById('f-inicio').value=dataHoje();
-    document.getElementById('f-teste-dias').value='15';
-    planoSelecionado='';
-    document.querySelectorAll('.plano-btn').forEach(b=>b.classList.remove('selected'));
-    testeAtivo=false;
-    document.getElementById('toggle-teste').classList.remove('on');
-    document.getElementById('teste-fields').classList.remove('show');
-    setTimeout(()=>document.getElementById('f-nome').focus(),100);
-  }
-}
-
-function selecionarPlano(nome,valor,btn){
-  planoSelecionado=nome;
-  document.querySelectorAll('.plano-btn').forEach(b=>b.classList.remove('selected'));
-  btn.classList.add('selected');
-  if(valor>0)document.getElementById('f-valor').value=valor;
-  else document.getElementById('f-valor').focus();
-}
-
-function toggleTeste(){
-  testeAtivo=!testeAtivo;
-  document.getElementById('toggle-teste').classList.toggle('on',testeAtivo);
-  document.getElementById('teste-fields').classList.toggle('show',testeAtivo);
-}
-
-function salvarCliente(){
-  const nome=document.getElementById('f-nome').value.trim();
-  const empresa=document.getElementById('f-empresa').value.trim();
-  const wpp=document.getElementById('f-wpp').value.replace(/\D/g,'');
-  const inicio=document.getElementById('f-inicio').value;
-  const valor=parseFloat(document.getElementById('f-valor').value)||0;
-  if(!nome||!empresa||!inicio){toast('Preencha nome, empresa e data de início.');return;}
-  if(valor<=0){toast('Informe o valor da mensalidade.');return;}
-  const testeDias=testeAtivo?parseInt(document.getElementById('f-teste-dias').value)||15:0;
-  const fimTeste=testeAtivo?addDias(inicio,testeDias):'';
-  const c={
-    id:proximoId(),nome,empresa,setor:document.getElementById('f-setor').value,
-    cidade:document.getElementById('f-cidade').value.trim(),
-    wpp,plano:planoSelecionado||'Personalizado',valor,inicio,
-    temTeste:testeAtivo,testeDias,fimTeste,
-    obs:document.getElementById('f-obs').value.trim(),
-    ativo:true,criadoEm:new Date().toISOString()
-  };
-  c.proximoVenc=calcProximoVenc(c);
-  clientes.unshift(c);salvarDB();
-  document.getElementById('form-panel').classList.remove('open');
-  renderAll();toast('Cliente cadastrado!');
-  // Abre WhatsApp de boas-vindas automaticamente
-  setTimeout(()=>{if(wpp.length>=8)abrirWppBoasVindas(c);},800);
-}
-
-// ── MENSAGENS WHATSAPP ────────────────────────────────────
-function msgBoasVindas(c){
-  const nomeEmp=c.empresa||c.nome;
-  let msg=`Olá, ${c.nome}!\n\nBem-vindo ao *ServiçoFácil*!\n\nConfirmamos sua assinatura do plano *${c.plano}* no valor de *${fmtM(c.valor)}/mês*.\n\n`;
-  if(c.temTeste&&c.fimTeste){
-    msg+=`Seu período de teste gratuito vai até *${fmt(c.fimTeste)}*.\n\n`;
+// ── AUTH ───────────────────────────────────────────────────────
+function fazerLogin(){
+  const v=document.getElementById('login-senha').value;
+  if(v===SENHA){
+    sessionStorage.setItem('sf_admin_auth','1');
+    document.getElementById('login-wrap').style.display='none';
+    document.getElementById('app').style.display='block';
+    carregar();
+    renderTudo();
   } else {
-    msg+=`Início: *${fmt(c.inicio)}*\nPróximo vencimento: *${fmt(c.proximoVenc)}*\n\n`;
+    document.getElementById('login-err').style.display='block';
+    document.getElementById('login-senha').value='';
   }
-  msg+=`Seu link de acesso:\n*https://benhurdt.github.io/servicofacil*\n\nQualquer dúvida estou à disposição!`;
-  return msg;
+}
+function sair(){
+  sessionStorage.removeItem('sf_admin_auth');
+  document.getElementById('app').style.display='none';
+  document.getElementById('login-wrap').style.display='flex';
+  document.getElementById('login-senha').value='';
+}
+document.getElementById('login-senha').addEventListener('keydown',e=>{ if(e.key==='Enter') fazerLogin(); });
+if(sessionStorage.getItem('sf_admin_auth')==='1'){
+  document.getElementById('login-wrap').style.display='none';
+  document.getElementById('app').style.display='block';
+  carregar();
+  setTimeout(renderTudo,50);
 }
 
-function msgLembrete(c){
-  const d=diffDias(c.proximoVenc);
-  const quando=d===0?'hoje':d===1?'amanhã':`em ${d} dias`;
-  return `Olá, ${c.nome}!\n\nPassando para lembrar que sua mensalidade do *ServiçoFácil* — plano *${c.plano}* — vence *${quando}* (${fmt(c.proximoVenc)}).\n\nValor: *${fmtM(c.valor)}*\n\nQualquer dúvida estou à disposição!`;
+// ── UTILITÁRIOS ────────────────────────────────────────────────
+function fmtData(iso){ if(!iso) return '—'; const[y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
+function hoje(){ return new Date().toISOString().split('T')[0]; }
+function addDias(iso, n){
+  const d=new Date(iso); d.setDate(d.getDate()+n);
+  return d.toISOString().split('T')[0];
+}
+function diasAte(iso){
+  if(!iso) return null;
+  return Math.ceil((new Date(iso)-new Date(hoje()))/(1000*60*60*24));
+}
+function fmtWpp(num){ return num.replace(/\D/g,''); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function toast(msg, dur=2500){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), dur);
 }
 
-function msgFimTeste(c){
-  return `Olá, ${c.nome}!\n\nSeu período de teste gratuito do *ServiçoFácil* encerra em *${fmt(c.fimTeste)}*.\n\nEspero que esteja aproveitando o sistema! Para continuar com o plano *${c.plano}* (${fmtM(c.valor)}/mês), é só me confirmar.\n\nQualquer dúvida estou aqui!`;
+// ── STATUS ─────────────────────────────────────────────────────
+function getStatus(c){
+  if(c.status==='cancelado') return 'cancelado';
+  if(c.trial){
+    const d=diasAte(c.trialFim);
+    if(d===null) return 'trial';
+    return d>=0 ? 'trial' : 'vencido';
+  }
+  if(!c.vencimento) return 'ativo';
+  const d=diasAte(c.vencimento);
+  if(d<0) return 'vencido';
+  return 'ativo';
 }
 
-function abrirWpp(tel,msg){
-  if(!tel||tel.length<8){toast('WhatsApp não cadastrado.');return;}
-  window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`,'_blank');
+function getStatusLabel(s){
+  return {trial:'Trial',ativo:'Ativo',vencido:'Vencido',cancelado:'Cancelado'}[s]||s;
 }
-function abrirWppBoasVindas(c){abrirWpp(c.wpp,msgBoasVindas(c));}
-function abrirWppLembrete(c){abrirWpp(c.wpp,msgLembrete(c));}
-function abrirWppFimTeste(c){abrirWpp(c.wpp,msgFimTeste(c));}
 
-// ── ALERTAS ──────────────────────────────────────────────
+// ── DASHBOARD ──────────────────────────────────────────────────
+function renderDash(){
+  const ativos = clientes.filter(c=>getStatus(c)==='ativo');
+  const trials = clientes.filter(c=>getStatus(c)==='trial');
+  const vencidos= clientes.filter(c=>getStatus(c)==='vencido');
+  const mrr = ativos.reduce((a,c)=>a+(c.valor||0),0);
+  const atencao = vencidos.length + clientes.filter(c=>{
+    const s=getStatus(c);
+    if(s==='trial'){ const d=diasAte(c.trialFim); return d!==null && d<=3; }
+    if(s==='ativo'){ const d=diasAte(c.vencimento); return d!==null && d<=5; }
+    return false;
+  }).length;
+
+  document.getElementById('d-mrr').textContent='R$ '+mrr.toLocaleString('pt-BR');
+  document.getElementById('d-ativos').textContent=ativos.length;
+  document.getElementById('d-trial').textContent=trials.length;
+  document.getElementById('d-atencao').textContent=atencao;
+  document.getElementById('hdr-mrr').textContent='MRR R$ '+mrr.toLocaleString('pt-BR');
+}
+
+// ── ALERTAS ────────────────────────────────────────────────────
 function renderAlertas(){
-  const el=document.getElementById('alertas');
-  const alertas=[];
-  clientes.filter(c=>c.ativo).forEach(c=>{
-    c.proximoVenc=calcProximoVenc(c);
+  const area=document.getElementById('alertas-area');
+  const itens=[];
+
+  clientes.forEach(c=>{
     const s=getStatus(c);
-    if(s==='vence-hoje')alertas.push({tipo:'vence-hoje',c,txt:`Mensalidade vence <strong>hoje</strong> — ${fmtM(c.valor)}`});
-    if(s==='vence-amanha')alertas.push({tipo:'vence-amanha',c,txt:`Mensalidade vence <strong>amanhã</strong> — ${fmtM(c.valor)}`});
-    if(s==='teste'&&c.fimTeste&&diffDias(c.fimTeste)<=2)alertas.push({tipo:'fim-teste',c,txt:`Período de teste encerra em <strong>${diffDias(c.fimTeste)===0?'hoje':diffDias(c.fimTeste)+' dias'}</strong>`});
+    if(s==='cancelado') return;
+
+    if(s==='trial'){
+      const d=diasAte(c.trialFim);
+      if(d===null) return;
+      if(d<=0){
+        itens.push({
+          tipo:'red', cli:c,
+          titulo:`${c.empresa} — trial encerrado`,
+          sub:`Oferecer assinatura agora`,
+          acao:'converter', label:'Oferta'
+        });
+      } else if(d<=3){
+        itens.push({
+          tipo:'amber', cli:c,
+          titulo:`${c.empresa} — ${d}d para fim do trial`,
+          sub:`Enviar aviso antes do vencimento`,
+          acao:'aviso-trial', label:'Avisar'
+        });
+      }
+    }
+
+    if(s==='ativo' && c.vencimento){
+      const d=diasAte(c.vencimento);
+      if(d!==null && d<=5 && d>=0){
+        itens.push({
+          tipo:'amber', cli:c,
+          titulo:`${c.empresa} — vence em ${d}d`,
+          sub:`Lembrete de renovação`,
+          acao:'lembrete', label:'Lembrar'
+        });
+      }
+    }
+
+    if(s==='vencido' && !c.trial){
+      itens.push({
+        tipo:'red', cli:c,
+        titulo:`${c.empresa} — assinatura vencida`,
+        sub:`Cobrar renovação`,
+        acao:'cobranca', label:'Cobrar'
+      });
+    }
   });
-  if(!alertas.length){el.innerHTML='';return;}
-  el.innerHTML=`<div class="section-title">⚡ Atenção hoje</div>`+alertas.map(a=>`
-    <div class="alerta-card ${a.tipo}">
-      <div class="alerta-texto">
-        <div class="alerta-nome">${a.c.empresa}</div>
-        <div>${a.txt}</div>
-      </div>
-      <button class="btn btn-sm" onclick="abrirModal('${a.c.id}')"
-        style="background:var(--wpp);color:#000;border:none;font-weight:600;flex-shrink:0">
-        WhatsApp
-      </button>
-    </div>`).join('');
+
+  if(!itens.length){ area.innerHTML=''; return; }
+
+  area.innerHTML = '<div class="sec-label">Requerem atenção</div>' +
+    itens.map(it=>`
+      <div class="alertas">
+        <div class="alerta-item ${it.tipo}">
+          <div class="alerta-dot ${it.tipo}"></div>
+          <div class="alerta-txt">
+            <strong>${it.titulo}</strong>${it.sub}
+          </div>
+          <button class="alerta-wpp" onclick="abrirWpp('${it.acao}','${it.cli.id}')">
+            <i class="ti ti-brand-whatsapp"></i> ${it.label}
+          </button>
+        </div>
+      </div>`).join('');
 }
 
-// ── MÉTRICAS ─────────────────────────────────────────────
-function renderMetrics(){
-  const ativos=clientes.filter(c=>c.ativo&&getStatus(c)!=='teste');
-  const testes=clientes.filter(c=>c.ativo&&getStatus(c)==='teste');
-  const mrr=ativos.reduce((a,c)=>a+c.valor,0);
-  const total=clientes.filter(c=>c.ativo).length;
-  document.getElementById('metrics').innerHTML=`
-    <div class="metric"><div class="metric-label">MRR</div><div class="metric-val" style="color:var(--green)">${fmtM(mrr)}</div></div>
-    <div class="metric"><div class="metric-label">Clientes ativos</div><div class="metric-val">${total}</div></div>
-    <div class="metric"><div class="metric-label">Em teste</div><div class="metric-val" style="color:var(--purple)">${testes.length}</div></div>
-    <div class="metric"><div class="metric-label">Inativos</div><div class="metric-val" style="color:var(--text3)">${clientes.filter(c=>!c.ativo).length}</div></div>`;
-  document.getElementById('hdr-mrr').textContent=fmtM(mrr)+'/mês';
-}
-
-// ── FILTROS ──────────────────────────────────────────────
-function renderFiltros(){
-  const opts=[{k:'todos',l:'Todos'},{k:'ativo',l:'Ativos'},{k:'teste',l:'Em teste'},{k:'vence-hoje',l:'Vencem hoje'},{k:'vence-amanha',l:'Amanhã'},{k:'inativo',l:'Inativos'}];
-  document.getElementById('filters').innerHTML=opts.map(o=>`<button class="filter-btn${filtroAtivo===o.k?' active':''}" onclick="setFiltro('${o.k}')">${o.l}</button>`).join('');
-}
-function setFiltro(f){filtroAtivo=f;renderFiltros();renderLista();}
-
-// ── LISTA ────────────────────────────────────────────────
+// ── LISTA ──────────────────────────────────────────────────────
 function renderLista(){
-  const lista=filtroAtivo==='todos'?clientes:clientes.filter(c=>{
-    if(filtroAtivo==='inativo')return!c.ativo;
-    return c.ativo&&getStatus(c)===filtroAtivo;
+  const busca=(document.getElementById('busca').value||'').toLowerCase();
+  const filtro=document.getElementById('filtro-status').value;
+  const lista=document.getElementById('lista');
+
+  let vis=clientes.filter(c=>{
+    if(filtro && getStatus(c)!==filtro) return false;
+    if(busca){
+      return (c.empresa||'').toLowerCase().includes(busca)||
+             (c.resp||'').toLowerCase().includes(busca)||
+             (c.cidade||'').toLowerCase().includes(busca);
+    }
+    return true;
   });
-  const el=document.getElementById('cliente-list');
-  if(!lista.length){el.innerHTML='<div class="empty">Nenhum cliente encontrado.</div>';return;}
-  el.innerHTML=lista.map(c=>{
+
+  // Ordenar: vencidos > trial urgente > trial > ativo > cancelado
+  const ordem={'vencido':0,'trial':1,'ativo':2,'cancelado':3};
+  vis.sort((a,b)=>(ordem[getStatus(a)]||9)-(ordem[getStatus(b)]||9));
+
+  if(!vis.length){
+    lista.innerHTML='<div class="lista-vazia">Nenhum cliente encontrado</div>';
+    return;
+  }
+
+  lista.innerHTML = vis.map(c=>{
     const s=getStatus(c);
-    const d=diffDias(c.proximoVenc);
-    const dInfo=c.temTeste&&s==='teste'?`Teste até ${fmt(c.fimTeste)}`:`Vence ${d===0?'hoje':d===1?'amanhã':'em '+d+' dias'} · ${fmt(c.proximoVenc)}`;
-    return`<div class="cliente-card ${s}" onclick="abrirModal('${c.id}')">
-      <div class="cc-top">
-        <div>
-          <div class="cc-responsavel">${c.id} · ${c.nome}</div>
-          <div class="cc-empresa">${c.empresa}</div>
-          <div class="cc-meta">${c.setor?c.setor+' · ':''}${c.cidade||''}${c.cidade&&dInfo?' · ':''}${dInfo}</div>
+    const diasTxt = s==='trial' ? diasInfo(c,'trial') :
+                    s==='ativo' ? diasInfo(c,'ativo') :
+                    s==='vencido' ? '<span class="card-dias vencido">Vencido</span>' : '';
+    return `
+    <div class="card-cli ${s}">
+      <div class="card-top">
+        <div class="card-info">
+          <div class="card-empresa">${c.empresa||'—'}</div>
+          <div class="card-resp">${c.resp||''} ${c.cidade?'· '+c.cidade:''}</div>
+          <div class="card-meta">
+            <span class="badge badge-${s}">${getStatusLabel(s)}</span>
+            <span class="badge badge-plano">${c.plano||'Básico'}</span>
+            ${c.setor?`<span class="badge badge-setor">${c.setor}</span>`:''}
+          </div>
         </div>
-        <div class="cc-right">
-          ${badgeStatus(s)}
-          <div class="cc-valor">${fmtM(c.valor)}/mês</div>
-          <div style="font-size:11px;color:var(--text3);margin-top:2px">${c.plano}</div>
+        <div class="card-right">
+          <div class="card-valor">R$ ${(c.valor||0).toLocaleString('pt-BR')}</div>
+          ${diasTxt}
         </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-action" onclick="abrirDetalhe('${c.id}')"><i class="ti ti-eye"></i> Ver</button>
+        <button class="btn-action" onclick="abrirModalCliente('${c.id}')"><i class="ti ti-edit"></i> Editar</button>
+        <button class="btn-action wpp" onclick="abrirWppMenu('${c.id}')"><i class="ti ti-brand-whatsapp"></i></button>
+        ${s!=='cancelado'?`<button class="btn-action pagar" onclick="confirmarPagamento('${c.id}')"><i class="ti ti-cash"></i></button>`:''}
       </div>
     </div>`;
   }).join('');
 }
 
-// ── MODAL ────────────────────────────────────────────────
-function abrirModal(id){
-  const c=clientes.find(x=>x.id===id);if(!c)return;
-  c.proximoVenc=calcProximoVenc(c);
-  const s=getStatus(c);
-  const temWpp=c.wpp&&c.wpp.length>=8;
-  document.getElementById('modal-content').innerHTML=`
-    <span class="modal-handle"></span>
-    <div class="modal-hdr">
-      <div>
-        <div class="modal-resp">${c.id} · ${c.nome}</div>
-        <div class="modal-empresa">${c.empresa}</div>
-        <div style="margin-top:4px">${badgeStatus(s)}</div>
-      </div>
-      <button class="close-btn" onclick="fecharModal()">×</button>
-    </div>
-    ${c.setor?`<div class="detail-row"><span class="detail-key">Setor</span><span class="detail-val">${c.setor}</span></div>`:''}
-    ${c.cidade?`<div class="detail-row"><span class="detail-key">Cidade</span><span class="detail-val">${c.cidade}</span></div>`:''}
-    <div class="detail-row"><span class="detail-key">WhatsApp</span><span class="detail-val">${temWpp?'+55 '+c.wpp:'—'}</span></div>
-    <div class="detail-row"><span class="detail-key">Plano</span><span class="detail-val">${c.plano}</span></div>
-    <div class="detail-row"><span class="detail-key">Mensalidade</span><span class="detail-val" style="color:var(--green);font-family:'IBM Plex Mono',monospace">${fmtM(c.valor)}</span></div>
-    <div class="detail-row"><span class="detail-key">Início</span><span class="detail-val">${fmt(c.inicio)}</span></div>
-    ${c.temTeste?`<div class="detail-row"><span class="detail-key">Período de teste</span><span class="detail-val">${c.testeDias} dias · até ${fmt(c.fimTeste)}</span></div>`:''}
-    <div class="detail-row"><span class="detail-key">Próximo venc.</span><span class="detail-val">${fmt(c.proximoVenc)}</span></div>
-    ${c.obs?`<div class="detail-row"><span class="detail-key">Obs.</span><span class="detail-val">${c.obs}</span></div>`:''}
-
-    <div class="wpp-section">
-      <div class="wpp-title">📱 WhatsApp</div>
-      <button class="btn-wpp" onclick="abrirWppBoasVindas(clientes.find(x=>x.id==='${id}'))" ${!temWpp?'disabled':''}>
-        Enviar confirmação de assinatura
-      </button>
-      <button class="btn-wpp cobranca" onclick="abrirWppLembrete(clientes.find(x=>x.id==='${id}'))" ${!temWpp?'disabled':''}>
-        Lembrete de vencimento
-      </button>
-      ${c.temTeste?`<button class="btn-wpp encerramento" onclick="abrirWppFimTeste(clientes.find(x=>x.id==='${id}'))" ${!temWpp?'disabled':''}>
-        Aviso de fim do período de teste
-      </button>`:''}
-    </div>
-
-    <div style="margin-top:1rem;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-ghost btn-sm" onclick="toggleAtivo('${id}')">
-        ${c.ativo?'⏸ Inativar':'▶ Reativar'}
-      </button>
-      <button class="btn btn-red btn-sm" onclick="confirmarExcluir('${id}')">🗑 Excluir</button>
-      <button class="btn btn-ghost btn-sm" onclick="fecharModal()">Fechar</button>
-    </div>`;
-  document.getElementById('modal-overlay').classList.add('open');
+function diasInfo(c, tipo){
+  if(tipo==='trial'){
+    const d=diasAte(c.trialFim);
+    if(d===null) return '';
+    const cls=d<=3?'urgente':'';
+    return `<span class="card-dias ${cls}">${d}d trial</span>`;
+  }
+  if(tipo==='ativo' && c.vencimento){
+    const d=diasAte(c.vencimento);
+    if(d===null) return '';
+    const cls=d<=5?'urgente':'';
+    return `<span class="card-dias ${cls}">Vence ${fmtData(c.vencimento)}</span>`;
+  }
+  return '';
 }
 
-function toggleAtivo(id){
-  const c=clientes.find(x=>x.id===id);if(!c)return;
-  c.ativo=!c.ativo;salvarDB();fecharModal();renderAll();toast(c.ativo?'Cliente reativado.':'Cliente inativado.');
+// ── RENDER TUDO ────────────────────────────────────────────────
+function renderTudo(){ renderDash(); renderAlertas(); renderLista(); }
+
+// ── MODAL CLIENTE ──────────────────────────────────────────────
+function abrirModalCliente(id){
+  editandoId=id||null;
+  const modal=document.getElementById('ov-cliente');
+  const titulo=document.getElementById('modal-cli-titulo');
+
+  // Reset
+  ['cli-resp','cli-empresa','cli-cidade','cli-wpp','cli-repo','cli-obs',
+   'cli-trial-dias','cli-inicio','cli-inicio2','cli-venc','cli-valor-custom'].forEach(f=>{
+    const el=document.getElementById(f); if(el) el.value='';
+  });
+  document.getElementById('cli-setor').value='';
+  document.getElementById('cli-id').value='';
+  trialAtivo=false;
+  document.getElementById('toggle-trial').classList.remove('on');
+  document.getElementById('trial-config').style.display='none';
+  document.getElementById('assinatura-config').style.display='block';
+  document.getElementById('cli-inicio2').value=hoje();
+  document.getElementById('cli-inicio').value=hoje();
+  document.getElementById('cli-trial-dias').value='15';
+  selecionarPlano('basico',79);
+
+  if(id){
+    const c=clientes.find(x=>x.id===id);
+    if(!c) return;
+    titulo.textContent='Editar cliente';
+    document.getElementById('cli-id').value=c.id;
+    document.getElementById('cli-resp').value=c.resp||'';
+    document.getElementById('cli-empresa').value=c.empresa||'';
+    document.getElementById('cli-setor').value=c.setor||'';
+    document.getElementById('cli-cidade').value=c.cidade||'';
+    document.getElementById('cli-wpp').value=c.wpp||'';
+    document.getElementById('cli-repo').value=c.repo||'';
+    document.getElementById('cli-obs').value=c.obs||'';
+    selecionarPlano(c.planoId||'basico', c.valor||79);
+    if(c.planoId==='personalizado') document.getElementById('cli-valor-custom').value=c.valor||'';
+    if(c.trial){
+      trialAtivo=true;
+      document.getElementById('toggle-trial').classList.add('on');
+      document.getElementById('trial-config').style.display='block';
+      document.getElementById('assinatura-config').style.display='none';
+      document.getElementById('cli-trial-dias').value=c.trialDias||15;
+      document.getElementById('cli-inicio').value=c.inicio||hoje();
+    } else {
+      document.getElementById('cli-inicio2').value=c.inicio||hoje();
+      document.getElementById('cli-venc').value=c.vencimento||'';
+    }
+  } else {
+    titulo.textContent='Novo cliente';
+  }
+  modal.classList.add('show');
 }
 
-function confirmarExcluir(id){
-  const c=clientes.find(x=>x.id===id);if(!c)return;
-  document.getElementById('confirm-title').textContent='Excluir cliente';
-  document.getElementById('confirm-msg').textContent=`Excluir "${c.empresa}"? Esta ação não pode ser desfeita.`;
-  document.getElementById('confirm-ok').onclick=()=>{
-    clientes=clientes.filter(x=>x.id!==id);salvarDB();fecharModal();fecharConfirm();renderAll();toast('Cliente excluído.');
+function selecionarPlano(id, valor){
+  planoSelecionado={id, valor};
+  ['basico','profissional','premium','personalizado'].forEach(p=>{
+    document.getElementById('p-'+p).classList.toggle('selected',p===id);
+  });
+  document.getElementById('campo-valor-custom').style.display=id==='personalizado'?'block':'none';
+}
+
+function toggleTrial(){
+  trialAtivo=!trialAtivo;
+  document.getElementById('toggle-trial').classList.toggle('on',trialAtivo);
+  document.getElementById('trial-config').style.display=trialAtivo?'block':'none';
+  document.getElementById('assinatura-config').style.display=trialAtivo?'none':'block';
+}
+
+function salvarCliente(){
+  const resp=document.getElementById('cli-resp').value.trim();
+  const empresa=document.getElementById('cli-empresa').value.trim();
+  const wpp=document.getElementById('cli-wpp').value.trim();
+
+  if(!resp||!empresa||!wpp){ toast('Preencha os campos obrigatórios'); return; }
+
+  const id=document.getElementById('cli-id').value||uid();
+  const valor = planoSelecionado.id==='personalizado'
+    ? parseFloat(document.getElementById('cli-valor-custom').value)||0
+    : planoSelecionado.valor;
+
+  const nomesPLano={basico:'Básico',profissional:'Profissional',premium:'Premium',personalizado:'Personalizado'};
+  let inicio, trialFim, vencimento;
+
+  if(trialAtivo){
+    inicio=document.getElementById('cli-inicio').value||hoje();
+    const dias=parseInt(document.getElementById('cli-trial-dias').value)||15;
+    trialFim=addDias(inicio, dias);
+    vencimento=null;
+  } else {
+    inicio=document.getElementById('cli-inicio2').value||hoje();
+    vencimento=document.getElementById('cli-venc').value||addDias(inicio,30);
+    trialFim=null;
+  }
+
+  const novo={
+    id, resp, empresa,
+    setor: document.getElementById('cli-setor').value,
+    cidade: document.getElementById('cli-cidade').value.trim(),
+    wpp, repo: document.getElementById('cli-repo').value.trim(),
+    obs: document.getElementById('cli-obs').value.trim(),
+    planoId: planoSelecionado.id,
+    plano: nomesPLano[planoSelecionado.id],
+    valor, trial:trialAtivo,
+    trialDias: trialAtivo?parseInt(document.getElementById('cli-trial-dias').value)||15:null,
+    trialFim, inicio, vencimento,
+    historico: editandoId ? (clientes.find(x=>x.id===editandoId)?.historico||[]) : [],
+    status: 'ativo',
+    criadoEm: editandoId ? (clientes.find(x=>x.id===editandoId)?.criadoEm||hoje()) : hoje(),
   };
-  document.getElementById('confirm-overlay').classList.add('open');
+
+  if(!editandoId){
+    novo.historico.push({tipo:'blue',txt:'Cliente cadastrado',data:hoje()});
+  } else {
+    novo.historico.push({tipo:'amber',txt:'Dados atualizados',data:hoje()});
+  }
+
+  if(editandoId){
+    const idx=clientes.findIndex(x=>x.id===editandoId);
+    if(idx>=0) clientes[idx]=novo;
+  } else {
+    clientes.unshift(novo);
+  }
+
+  salvar();
+  fecharModal('ov-cliente');
+  renderTudo();
+  toast(editandoId?'Cliente atualizado!':'Cliente cadastrado!');
+  editandoId=null;
 }
 
-// ── RENDER ALL ────────────────────────────────────────────
-function renderAll(){
-  // Atualiza próximo vencimento de todos
-  clientes.forEach(c=>{c.proximoVenc=calcProximoVenc(c);});
-  salvarDB();
-  renderAlertas();renderMetrics();renderFiltros();renderLista();
+// ── DETALHE ────────────────────────────────────────────────────
+function abrirDetalhe(id){
+  const c=clientes.find(x=>x.id===id);
+  if(!c) return;
+  const s=getStatus(c);
+  document.getElementById('det-titulo').textContent=c.empresa;
+
+  const hist=(c.historico||[]).slice().reverse().map(h=>`
+    <div class="hist-item">
+      <div class="hist-dot ${h.tipo}"></div>
+      <div class="hist-txt">${h.txt}</div>
+      <div class="hist-data">${fmtData(h.data)}</div>
+    </div>`).join('')||'<div style="color:var(--text3);font-size:12px">Sem histórico</div>';
+
+  document.getElementById('det-body').innerHTML=`
+    <div class="field-label">Informações</div>
+    <table style="width:100%;font-size:13px;border-collapse:collapse;margin-bottom:16px">
+      ${row('Responsável',c.resp)}
+      ${row('WhatsApp',c.wpp)}
+      ${row('Cidade',c.cidade||'—')}
+      ${row('Setor',c.setor||'—')}
+      ${row('Plano',c.plano||'—')}
+      ${row('Valor','R$ '+(c.valor||0).toLocaleString('pt-BR')+'/mês')}
+      ${row('Status',`<span class="badge badge-${s}">${getStatusLabel(s)}</span>`)}
+      ${c.trial?row('Trial até',fmtData(c.trialFim)):row('Vencimento',fmtData(c.vencimento))}
+      ${c.repo?row('Repositório',`<a href="https://${c.repo}" target="_blank" style="color:var(--accent)">${c.repo}</a>`):''}
+      ${c.obs?row('Obs',c.obs):''}
+    </table>
+    <div class="field-label" style="margin-bottom:8px">Mensagens rápidas</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+      ${s==='trial'?`<button class="btn-action wpp" onclick="fecharModal('ov-detalhe');abrirWpp('aviso-trial','${c.id}')"><i class="ti ti-brand-whatsapp"></i> Aviso fim do trial</button>`:''}
+      ${(s==='trial'&&diasAte(c.trialFim)<=0)||s==='vencido'?`<button class="btn-action wpp" onclick="fecharModal('ov-detalhe');abrirWpp('converter','${c.id}')"><i class="ti ti-brand-whatsapp"></i> Oferta de assinatura</button>`:''}
+      ${s==='ativo'?`<button class="btn-action wpp" onclick="fecharModal('ov-detalhe');abrirWpp('lembrete','${c.id}')"><i class="ti ti-brand-whatsapp"></i> Lembrete de vencimento</button>`:''}
+      <button class="btn-action wpp" onclick="fecharModal('ov-detalhe');abrirWpp('boasvindas','${c.id}')"><i class="ti ti-brand-whatsapp"></i> Boas-vindas</button>
+      <button class="btn-action wpp" onclick="fecharModal('ov-detalhe');abrirWpp('recibo','${c.id}')"><i class="ti ti-brand-whatsapp"></i> Confirmar pagamento</button>
+    </div>
+    <div class="field-label" style="margin-bottom:8px">Histórico</div>
+    ${hist}
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:6px">
+      <button class="btn-action pagar" onclick="fecharModal('ov-detalhe');confirmarPagamento('${c.id}')"><i class="ti ti-cash"></i> Registrar pagamento</button>
+      <button class="btn-action" onclick="fecharModal('ov-detalhe');abrirModalCliente('${c.id}')"><i class="ti ti-edit"></i> Editar cliente</button>
+      <button class="btn-action danger" onclick="fecharModal('ov-detalhe');pedirCancelamento('${c.id}')"><i class="ti ti-ban"></i> Cancelar assinatura</button>
+    </div>`;
+  document.getElementById('ov-detalhe').classList.add('show');
 }
 
-// ── INIT ────────────────────────────────────────────────
-function init(){renderAll();}
-if(sessionStorage.getItem(AUTH_KEY)==='ok')init();
+function row(label, val){
+  return `<tr><td style="padding:5px 0;color:var(--text3);font-size:11px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;width:40%">${label}</td><td style="padding:5px 0;color:var(--text)">${val}</td></tr>`;
+}
+
+// ── WHATSAPP ───────────────────────────────────────────────────
+const MSG = {
+  boasvindas: c=>`Olá, ${primeiroNome(c.resp)}! 👋\n\nSou o Benhur e quero te dar as boas-vindas ao *ServiçoFácil*!\n\nSeu acesso está disponível em:\n🔗 https://${c.repo||'benhurdt.github.io/servicofacil'}\n\nDurante os *${c.trialDias||15} dias de teste* você vai usar o sistema completo gratuitamente — orçamentos, OS, estoque, recebimentos e muito mais.\n\nQualquer dúvida é só chamar. Bom proveito! 🚀`,
+
+  'aviso-trial': c=>`Olá, ${primeiroNome(c.resp)}! 👋\n\nAqui é o Benhur do *ServiçoFácil*.\n\nSeu período de teste termina em *${fmtData(c.trialFim)}* — em poucos dias. Espero que esteja aproveitando o sistema!\n\nSe tiver alguma dúvida ou quiser continuar usando, é só me chamar que explico os planos. 😊`,
+
+  converter: c=>`Olá, ${primeiroNome(c.resp)}! 👋\n\nAqui é o Benhur do *ServiçoFácil*.\n\nSeu período de teste chegou ao fim. Espero que tenha gostado do sistema!\n\nPara continuar usando, temos dois planos:\n\n📌 *Básico — R$ 79/mês*\nAcesso completo. Você mesmo configura o logo e dados.\n\n📌 *Profissional — R$ 129/mês*\nEu faço toda a configuração + 1 ajuste por mês.\n\nSem contrato, cancela quando quiser. Me fala qual faz mais sentido pra você! 😊`,
+
+  lembrete: c=>`Olá, ${primeiroNome(c.resp)}! 👋\n\nAqui é o Benhur do *ServiçoFácil*.\n\nPassando para lembrar que sua assinatura vence em *${fmtData(c.vencimento)}*.\n\nPara renovar é só realizar o pagamento via Pix e me enviar o comprovante. Qualquer dúvida estou à disposição! 🙏`,
+
+  cobranca: c=>`Olá, ${primeiroNome(c.resp)}! 👋\n\nAqui é o Benhur do *ServiçoFácil*.\n\nSua assinatura *${c.plano}* venceu em *${fmtData(c.vencimento)}*. O sistema continua disponível por enquanto.\n\nPara manter o acesso ativo, realize o pagamento e me envie o comprovante. Qualquer dúvida estou aqui! 😊`,
+
+  recibo: c=>`Olá, ${primeiroNome(c.resp)}! ✅\n\nPagamento do *ServiçoFácil ${c.plano}* confirmado!\n\n💰 Valor: *R$ ${(c.valor||0).toLocaleString('pt-BR')}/mês*\n📅 Próximo vencimento: *${fmtData(c.vencimento)}*\n\nObrigado pela confiança! Qualquer dúvida estou à disposição. 🙏`,
+};
+
+function primeiroNome(nome){ return (nome||'').split(' ')[0]||'cliente'; }
+
+function abrirWpp(acao, id){
+  const c=clientes.find(x=>x.id===id);
+  if(!c||!c.wpp) return;
+  const gerador=MSG[acao];
+  if(!gerador) return;
+  const msg=gerador(c);
+  wppPendente={num:fmtWpp(c.wpp), msg};
+  const titulos={
+    boasvindas:'Boas-vindas',
+    'aviso-trial':'Aviso de fim do trial',
+    converter:'Oferta de assinatura',
+    lembrete:'Lembrete de vencimento',
+    cobranca:'Cobrança de renovação',
+    recibo:'Confirmação de pagamento',
+  };
+  document.getElementById('wpp-modal-titulo').textContent=titulos[acao]||'Mensagem';
+  document.getElementById('wpp-preview-txt').textContent=msg;
+
+  // Registrar no histórico
+  const hist=c.historico||[];
+  hist.push({tipo:'blue',txt:`Mensagem "${titulos[acao]||acao}" preparada`,data:hoje()});
+  c.historico=hist;
+  salvar();
+  document.getElementById('ov-wpp').classList.add('show');
+}
+
+function abrirWppMenu(id){
+  const c=clientes.find(x=>x.id===id);
+  if(!c) return;
+  const s=getStatus(c);
+  // Decide qual mensagem é mais relevante pelo status
+  if(s==='trial'){
+    const d=diasAte(c.trialFim);
+    if(d!==null && d<=0) abrirWpp('converter',id);
+    else if(d!==null && d<=3) abrirWpp('aviso-trial',id);
+    else abrirWpp('boasvindas',id);
+  } else if(s==='vencido'){
+    abrirWpp('cobranca',id);
+  } else {
+    abrirWpp('lembrete',id);
+  }
+}
+
+function confirmarWpp(){
+  if(!wppPendente) return;
+  window.open(`https://wa.me/${wppPendente.num}?text=${encodeURIComponent(wppPendente.msg)}`,'_blank');
+  fecharModal('ov-wpp');
+  toast('WhatsApp aberto!');
+  wppPendente=null;
+}
+
+// ── PAGAMENTO ──────────────────────────────────────────────────
+function confirmarPagamento(id){
+  const c=clientes.find(x=>x.id===id);
+  if(!c) return;
+  confirmPendente={
+    acao:'pagamento', id,
+    icon:'💰',
+    title:`Registrar pagamento`,
+    sub:`${c.empresa} — R$ ${(c.valor||0).toLocaleString('pt-BR')}`
+  };
+  document.getElementById('confirm-icon').textContent='💰';
+  document.getElementById('confirm-title').textContent='Registrar pagamento';
+  document.getElementById('confirm-sub').textContent=`${c.empresa} — R$ ${(c.valor||0).toLocaleString('pt-BR')}`;
+  document.getElementById('confirm-ok').textContent='Confirmar pagamento';
+  document.getElementById('confirm-ok').className='btn-primary';
+  document.getElementById('ov-confirm').classList.add('show');
+}
+
+function pedirCancelamento(id){
+  const c=clientes.find(x=>x.id===id);
+  if(!c) return;
+  confirmPendente={acao:'cancelar', id};
+  document.getElementById('confirm-icon').textContent='⛔';
+  document.getElementById('confirm-title').textContent='Cancelar assinatura';
+  document.getElementById('confirm-sub').textContent=`Isso encerrará o acesso de ${c.empresa}. Não é possível desfazer.`;
+  document.getElementById('confirm-ok').textContent='Cancelar assinatura';
+  document.getElementById('confirm-ok').className='btn-primary';
+  document.getElementById('confirm-ok').style.background='var(--red)';
+  document.getElementById('ov-confirm').classList.add('show');
+}
+
+function executarConfirm(){
+  if(!confirmPendente) return;
+  const c=clientes.find(x=>x.id===confirmPendente.id);
+  if(!c){ fecharModal('ov-confirm'); return; }
+
+  if(confirmPendente.acao==='pagamento'){
+    const novoVenc=addDias(hoje(),30);
+    c.vencimento=novoVenc;
+    c.trial=false;
+    c.trialFim=null;
+    c.status='ativo';
+    c.historico=c.historico||[];
+    c.historico.push({tipo:'green',txt:`Pagamento registrado — vence ${fmtData(novoVenc)}`,data:hoje()});
+    salvar(); fecharModal('ov-confirm');
+    renderTudo(); toast('Pagamento registrado!');
+    // Oferecer envio de recibo
+    setTimeout(()=>abrirWpp('recibo',c.id),400);
+  }
+
+  if(confirmPendente.acao==='cancelar'){
+    c.status='cancelado';
+    c.historico=c.historico||[];
+    c.historico.push({tipo:'red',txt:'Assinatura cancelada',data:hoje()});
+    salvar(); fecharModal('ov-confirm');
+    renderTudo(); toast('Assinatura cancelada');
+  }
+
+  document.getElementById('confirm-ok').style.background='';
+  confirmPendente=null;
+}
+
+// ── MODAIS ─────────────────────────────────────────────────────
+function fecharModal(id){
+  document.getElementById(id).classList.remove('show');
+}
+document.querySelectorAll('.overlay').forEach(ov=>{
+  ov.addEventListener('click',e=>{ if(e.target===ov) fecharModal(ov.id); });
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));
+});
 </script>
 </body>
 </html>
