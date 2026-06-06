@@ -1086,6 +1086,7 @@ function renderLista(){
         <button class="btn-action" onclick="abrirModalCliente('${c.id}')"><i class="ti ti-edit"></i> Editar</button>
         <button class="btn-action wpp" onclick="abrirWppMenu('${c.id}')"><i class="ti ti-brand-whatsapp"></i></button>
         ${s!=='cancelado'?`<button class="btn-action pagar" onclick="confirmarPagamento('${c.id}')"><i class="ti ti-cash"></i></button>`:''}
+        <button class="btn-action danger" onclick="pedirDelecao('${c.id}')" title="Deletar cliente"><i class="ti ti-trash"></i></button>
       </div>
     </div>`;
   }).join('');
@@ -1282,6 +1283,7 @@ function abrirDetalhe(id){
       <button class="btn-action pagar" onclick="fecharModal('ov-detalhe');confirmarPagamento('${c.id}')"><i class="ti ti-cash"></i> Registrar pagamento</button>
       <button class="btn-action" onclick="fecharModal('ov-detalhe');abrirModalCliente('${c.id}')"><i class="ti ti-edit"></i> Editar cliente</button>
       <button class="btn-action danger" onclick="fecharModal('ov-detalhe');pedirCancelamento('${c.id}')"><i class="ti ti-ban"></i> Cancelar assinatura</button>
+      <button class="btn-action danger" onclick="fecharModal('ov-detalhe');pedirDelecao('${c.id}')" style="opacity:.7"><i class="ti ti-trash"></i> Deletar registro permanentemente</button>
     </div>`;
   document.getElementById('ov-detalhe').classList.add('show');
 }
@@ -1337,7 +1339,6 @@ function abrirWppMenu(id){
   const c=clientes.find(x=>x.id===id);
   if(!c) return;
   const s=getStatus(c);
-  // Decide qual mensagem é mais relevante pelo status
   if(s==='trial'){
     const d=diasAte(c.trialFim);
     if(d!==null && d<=0) abrirWpp('converter',id);
@@ -1389,10 +1390,24 @@ function pedirCancelamento(id){
   document.getElementById('ov-confirm').classList.add('show');
 }
 
+// ── DELEÇÃO ────────────────────────────────────────────────────
+function pedirDelecao(id){
+  const c=clientes.find(x=>x.id===id);
+  if(!c) return;
+  confirmPendente={acao:'deletar', id};
+  document.getElementById('confirm-icon').textContent='🗑️';
+  document.getElementById('confirm-title').textContent='Deletar cliente';
+  document.getElementById('confirm-sub').textContent=`Isso remove "${c.empresa}" permanentemente do sistema. Esta ação não pode ser desfeita.`;
+  document.getElementById('confirm-ok').textContent='Deletar permanentemente';
+  document.getElementById('confirm-ok').className='btn-primary';
+  document.getElementById('confirm-ok').style.background='var(--red)';
+  document.getElementById('ov-confirm').classList.add('show');
+}
+
 function executarConfirm(){
   if(!confirmPendente) return;
   const c=clientes.find(x=>x.id===confirmPendente.id);
-  if(!c){ fecharModal('ov-confirm'); return; }
+  if(!c && confirmPendente.acao!=='deletar'){ fecharModal('ov-confirm'); return; }
 
   if(confirmPendente.acao==='pagamento'){
     const novoVenc=addDias(hoje(),30);
@@ -1404,7 +1419,6 @@ function executarConfirm(){
     c.historico.push({tipo:'green',txt:`Pagamento registrado — vence ${fmtData(novoVenc)}`,data:hoje()});
     salvar(); fecharModal('ov-confirm');
     renderTudo(); toast('Pagamento registrado!');
-    // Oferecer envio de recibo
     setTimeout(()=>abrirWpp('recibo',c.id),400);
   }
 
@@ -1414,6 +1428,12 @@ function executarConfirm(){
     c.historico.push({tipo:'red',txt:'Assinatura cancelada',data:hoje()});
     salvar(); fecharModal('ov-confirm');
     renderTudo(); toast('Assinatura cancelada');
+  }
+
+  if(confirmPendente.acao==='deletar'){
+    clientes=clientes.filter(x=>x.id!==confirmPendente.id);
+    salvar(); fecharModal('ov-confirm');
+    renderTudo(); toast('Cliente removido do sistema');
   }
 
   document.getElementById('confirm-ok').style.background='';
